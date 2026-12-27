@@ -1,0 +1,42 @@
+.bar {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 30px;
+  font-size: 1.25rem;
+  color: var(--title);
+}
+
+.bar select,
+.bar button {
+  min-width: 0;
+  min-height: 44px;
+  padding: 5px 12px;
+  font-size: 1.125rem;
+  font-weight: 400;
+  background: var(--field);
+  border: 1px solid #767b88;
+  border-radius: 5px;
+}
+
+.bar button {
+  font-size: 1rem;
+  cursor: pointer;
+}
+
+.bar button:hover {
+  color: #ffffff;
+  background: var(--dark);
+}
+
+@media (min-width: 840px) {
+  .bar {
+    flex-flow: row wrap;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .bar select {
+    max-width: 200px;
+  }
+}

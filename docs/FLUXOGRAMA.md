@@ -1,44 +1,28 @@
-# Fluxograma — Best Movie Dataverse
-
-## Visão geral
+# Fluxograma
 
 ```mermaid
 flowchart TD
-    A[Usuário acessa a aplicação] --> B{Carregar dados}
-    B -->|Sucesso| C[Renderizar catálogo/lista]
-    B -->|Erro| D[Exibir mensagem de erro]
-    C --> E[Usuário aplica filtro/ordenação]
-    E --> F[Atualizar visualização]
-    F --> G[Usuário seleciona item]
-    G --> H[Exibir detalhes]
-    H --> I[Usuário retorna ao catálogo]
+    A[O build gera a página] --> B{Tem TMDB_TOKEN?}
+    B -->|Sim| C[Busca os pôsteres no TMDB]
+    B -->|Não| D[Usa a capa com o título]
+    C --> E[Mostra os 24 filmes]
+    D --> E
+    E --> F{O que a usuária faz?}
+    F -->|Filtra ou ordena| G[Recalcula lista, total e médias]
+    F -->|Limpar Filtros| E
+    F -->|Ver mais| H[Janela com os detalhes]
+    G --> I{Sobrou algum?}
+    I -->|Sim| J[Mostra os cards]
+    I -->|Não| K[Avisa que nenhum combina]
+    H --> F
 ```
 
-## Fluxo de dados
+## Onde cada passo acontece
 
-1. A aplicação carrega o dataset de top filmes.
-2. Os dados são transformados em objetos/modelos internos.
-3. A camada de visualização renderiza cards ou lista.
-4. Interações do usuário disparam funções de filtro/ordenação.
-5. O estado da UI é atualizado sem recarregar a página.
-
-## Subfluxos
-
-### Filtro
-
-```mermaid
-flowchart LR
-    A[Input do usuário] --> B[Validar termo]
-    B --> C[Aplicar função de filtro]
-    C --> D[Retornar itens correspondentes]
-    D --> E[Renderizar resultados]
-```
-
-### Detalhe
-
-```mermaid
-flowchart LR
-    A[Clique no item] --> B[Identificar ID]
-    B --> C[Buscar objeto no dataset]
-    C --> D[Exibir modal ou nova página]
-```
+| Passo | Arquivo |
+| --- | --- |
+| Pôsteres, ao gerar o site | `src/lib/posters.ts` |
+| Filtros, ordem e médias | `src/lib/movies.ts` |
+| Estado da tela | `src/components/Catalog.tsx` |
+| Card, capa e detalhes | `MovieCard.tsx`, `Poster.tsx` e `MovieDetails.tsx` |
+| Filmes | `src/data/movies.ts` |

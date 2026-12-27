@@ -1,22 +1,22 @@
-# Melhorias e implementações futuras — Best Movie Dataverse
+# Melhorias e Sugestões Inovadoras — Best Movie Dataverse
 
 ## Curto prazo
 
-- [ ] Adicionar testes unitários para funções de filtro e ordenação.
-- [ ] Melhorar acessibilidade (labels ARIA, navegação por teclado).
-- [ ] Adicionar responsividade mobile aprimorada.
-- [ ] Refatorar funções utilitárias para módulos independentes.
+1. **Skeleton e lazy load** para cards e pôsteres.
+2. **Tema escuro** com toggle.
+3. **Share de card** com âncora (#slug).
+4. **Filtro por busca textual** (título, diretor, elenco).
 
 ## Médio prazo
 
-- [ ] Migrar para Angular com standalone components e signals.
-- [ ] Integrar backend real (API REST ou GraphQL).
-- [ ] Adicionar autenticação simples (login com storage).
-- [ ] Implementar paginação ou scroll infinito.
+1. **Votação da comunidade**: usuárias votam nos favoritos.
+2. **Comparador lado a lado**: dois filmes e seus dados.
+3. **Quiz de cinema**: identificar filme por citação/pôster.
+4. **Linha do tempo**: visualização cronológica.
 
-## Longo prazo
+## Longo prazo / Inovação
 
-- [ ] Adicionar suporte a múltiplos idiomas (i18n).
-- [ ] Criar painel administrativo para gerenciar o catálogo.
-- [ ] Adicionar analytics e logs de uso.
-- [ ] Publicar como PWA.
+1. **Integração IMDb API**: dados atualizados.
+2. **Sistema de reviews e notas pessoais**.
+3. **Recomendações com IA**: baseadas em favoritos.
+4. **Coleções temáticas**: "Oscar winners", "Sci-fi essentials", etc.

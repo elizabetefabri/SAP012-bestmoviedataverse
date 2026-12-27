@@ -1,34 +1,7 @@
-# Backend — Best Movie Dataverse
+# Backend
 
-## Estratégia atual
+Não há banco. Os dados dos 24 filmes estão em `src/data/movies.ts`.
 
-Dados estáticos em arquivo JavaScript. Pode ser migrado para API externa.
+Os pôsteres são opcionais. Quando o site é gerado com `TMDB_TOKEN`, o build busca o endereço de cada imagem no TMDB. Sem o token, o card usa uma capa com o título.
 
-## Persistência
-
-- Projeto com dados estáticos em `src/data/dataset.js`.
-- Caso seja necessário banco de dados em produção, recomenda-se:
-  - **MongoDB Atlas M0** (gratuito, 512 MB) para documentos JSON.
-  - **Supabase** ou **Firebase** para dados relacionais/simples.
-  - **JSON Server** para prototipagem rápida.
-
-## Login / Autenticação
-
-- Se necessário, login pode ser simulado com `localStorage` ou `sessionStorage`.
-- Em produção, recomenda-se JWT com backend seguro.
-
-## Integração com API
-
-```javascript
-// Exemplo de chamada
-fetch('https://api.exemplo.com/top filmes')
-  .then(res => res.json())
-  .then(data => renderizar(data))
-```
-
-## Variáveis de ambiente
-
-```bash
-API_URL=https://api.exemplo.com
-API_KEY=sua_chave
-```
+O TMDB exige o logotipo e o aviso que estão no rodapé. Não remova nenhum dos dois.

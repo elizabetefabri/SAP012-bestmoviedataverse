@@ -1,0 +1,45 @@
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.rating {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--muted);
+}
+
+.name {
+  font-size: 1.125rem;
+}
+
+.year {
+  font-size: 0.75rem;
+  color: var(--text);
+}
+
+.summary {
+  font-size: 0.875rem;
+  line-height: 1.35;
+  color: var(--text);
+}
+
+.genres {
+  font-size: 0.75rem;
+  color: var(--muted);
+}
+
+.more {
+  min-height: 44px;
+  margin-top: auto;
+  cursor: pointer;
+  background: var(--field);
+  border: 0;
+}
+
+.more:hover {
+  color: #ffffff;
+  background: var(--red);
+}

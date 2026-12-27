@@ -1,66 +1,40 @@
-# Pseudocódigo — Best Movie Dataverse
+# Pseudocódigo
 
-## Inicialização
-
-```
-FUNÇÃO iniciarAplicacao()
-  carregarDataset()
-  renderizarCabecalho()
-  renderizarLista()
-  configurarEventos()
-FIM
-```
-
-## Renderizar lista
+## Exibir
 
 ```
-FUNÇÃO renderizarLista(itens)
-  limparContainer()
-  PARA CADA item EM itens FAÇA
-    card = criarCard(item)
-    adicionarEventoClick(card, item.id)
-    container.adicionar(card)
-  FIM PARA
-FIM
+visiveis = ordenar(filtrar(filmes, filtros), ordem)
+mostrar visiveis e estatisticas(visiveis)
 ```
+
+O original ordenava a lista guardada e, ao filtrar, recomeçava do zero. Por isso a ordem se perdia. Aqui, a lista sai sempre dos 24 filmes.
 
 ## Filtrar
 
 ```
-FUNÇÃO filtrar(itens, termo, criterio)
-  resultado = []
-  PARA CADA item EM itens FAÇA
-    SE item[criterio] CONTÉM termo ENTÃO
-      resultado.adicionar(item)
-    FIM SE
-  FIM PARA
-  RETORNAR ordenar(resultado, criterioOrdenacao)
-FIM
+FUNCAO filtrar(filmes, filtros):
+  RETORNAR filmes ONDE
+    (sem gênero escolhido OU gêneros incluem o escolhido) E
+    (sem década escolhida OU década igual) E
+    (sem direção escolhida OU direção igual)
 ```
 
 ## Ordenar
 
 ```
-FUNÇÃO ordenar(itens, criterio, direcao)
-  RETORNAR itens.ordenar((a, b) =>
-    SE direcao == 'asc' ENTÃO
-      RETORNAR a[criterio] - b[criterio]
-    SENÃO
-      RETORNAR b[criterio] - a[criterio]
-    FIM SE
-  )
-FIM
+FUNCAO ordenar(filmes, ordem):
+  copiar a lista e comparar por nota, título, ano ou duração
 ```
 
-## Exibir detalhes
+## Pôsteres, ao gerar o site
 
 ```
-FUNÇÃO exibirDetalhes(id)
-  item = dataset.encontrar(id)
-  SE item EXISTE ENTÃO
-    renderizarModal(item)
-  SENÃO
-    exibirErro('Item não encontrado')
-  FIM SE
-FIM
+FUNCAO buscarPosteres(filmes):
+  SE não há token: RETORNAR vazio
+  PARA CADA filme, ao mesmo tempo:
+    buscar no TMDB pelo identificador
+    SE deu erro, não há pôster ou o ano é diferente: ignorar
+    SENAO: guardar o endereço da imagem
 ```
+
+Uma falha em um filme não derruba a página: aquele card usa a capa com o título.
